@@ -1,0 +1,11 @@
+Model Information:
+* title:	Mita Sleeping
+* source:	https://sketchfab.com/3d-models/mita-sleeping-4054d72de4ab4b98a6b32313179705db
+* author:	ilyakardailskiy (https://sketchfab.com/ilyakardailskiy)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Mita Sleeping" (https://sketchfab.com/3d-models/mita-sleeping-4054d72de4ab4b98a6b32313179705db) by ilyakardailskiy (https://sketchfab.com/ilyakardailskiy) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

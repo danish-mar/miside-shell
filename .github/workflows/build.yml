@@ -1,0 +1,52 @@
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+env:
+  GODOT: 4.7.2-stable
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Godot + export templates
+        run: |
+          base=https://github.com/godotengine/godot-builds/releases/download/$GODOT
+          curl -fsSL -o godot.zip $base/Godot_v${GODOT}_linux.x86_64.zip
+          curl -fsSL -o tpl.tpz $base/Godot_v${GODOT}_export_templates.tpz
+          unzip -q godot.zip && sudo mv Godot_v${GODOT}_linux.x86_64 /usr/local/bin/godot
+          mkdir -p ~/.local/share/godot/export_templates
+          unzip -q tpl.tpz -d tpl && mv tpl/templates ~/.local/share/godot/export_templates/${GODOT/-/.}
+
+      - name: Import and export
+        run: |
+          mkdir -p build/MiSide-Shell-linux build/MiSide-Shell-windows
+          godot --headless --path project --import || true
+          godot --headless --path project --export-release "Linux"
+          godot --headless --path project --export-release "Windows Desktop"
+          chmod +x build/MiSide-Shell-linux/MiSide-Shell.x86_64
+          tar -czf MiSide-Shell-linux.tar.gz -C build MiSide-Shell-linux
+          (cd build && zip -qr ../MiSide-Shell-windows.zip MiSide-Shell-windows)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: builds
+          path: |
+            MiSide-Shell-linux.tar.gz
+            MiSide-Shell-windows.zip
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes \
+            MiSide-Shell-linux.tar.gz MiSide-Shell-windows.zip \
+            || gh release upload "$GITHUB_REF_NAME" MiSide-Shell-linux.tar.gz MiSide-Shell-windows.zip --clobber

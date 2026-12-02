@@ -1,0 +1,11 @@
+Model Information:
+* title:	All Mitas from MiSide
+* source:	https://sketchfab.com/3d-models/all-mitas-from-miside-c1b7cfa4bf094c7184e67fdac236ef58
+* author:	JokeTea (https://sketchfab.com/JokeTea)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "All Mitas from MiSide" (https://sketchfab.com/3d-models/all-mitas-from-miside-c1b7cfa4bf094c7184e67fdac236ef58) by JokeTea (https://sketchfab.com/JokeTea) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
